@@ -166,3 +166,13 @@ Description text stays out of the report.
 Limits: history carries no timestamps, so churn counts transitions,
 not days waiting. A quiet old proposal and a fresh one look alike
 until timestamps land in the record.
+
+## Failure trends
+
+The loop drafts a proposal for the dominant root cause. Failure
+trends argue that choice from the whole set: root cause by role
+matrix, cause shares, token totals per cause, and the dominant cause
+with its margin over the runner up. Detail text stays out.
+
+Limits: root cause labels come from intake classification. A mislabeled
+cause trends exactly as confidently as a correct one.
