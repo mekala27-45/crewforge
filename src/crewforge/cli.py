@@ -1,4 +1,4 @@
-"""Command line interface: init, route, run, eval."""
+"""Command line interface: init, route, run, eval, improve."""
 
 from __future__ import annotations
 
@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from .evaluation import run_evaluation
+from .improve import run_demo
 from .router import route_task
 from .runtime import run_workflow
 from .scaffold import init_project
@@ -41,6 +42,11 @@ def main(argv: list[str] | None = None) -> int:
 
     eval_parser = sub.add_parser("eval", help="run the gateway evaluation suite")
     eval_parser.add_argument("--json", action="store_true", help="print JSON")
+
+    improve_parser = sub.add_parser(
+        "improve", help="run the improvement loop demo and gate evaluation"
+    )
+    improve_parser.add_argument("--json", action="store_true", help="print JSON")
 
     args = parser.parse_args(argv)
 
@@ -109,6 +115,29 @@ def main(argv: list[str] | None = None) -> int:
                         f"got {item['actual']} ({', '.join(item['reasons'])})"
                     )
         return 0 if report["passed"] == report["total"] else 1
+
+    if args.command == "improve":
+        demo = run_demo()
+        if args.json:
+            _print_json(demo)
+        else:
+            summary = demo["failure_summary"]
+            print(f"failures: {summary['total']} ingested")
+            print(f"dominant root cause: {summary['dominant_root_cause']}")
+            print(f"proposal: {demo['proposal']['description']}")
+            replay = demo["replay"]
+            print(
+                f"replay: mean gain {replay['mean_gain']} over {replay['cases']} cases, "
+                f"token change ratio {replay['token_change_ratio']}"
+            )
+            print(f"decision: {demo['outcome']['decision']} "
+                  f"({demo['outcome']['current_version']})")
+            evaluation = demo["evaluation"]
+            print(f"gate scenarios: {evaluation['passed']}/{evaluation['scenarios']} passed")
+            print(f"false promotions: {evaluation['false_promotions']}")
+            print(f"false blocks: {evaluation['false_blocks']}")
+        evaluation = demo["evaluation"]
+        return 0 if evaluation["passed"] == evaluation["scenarios"] else 1
 
     return 2
 
