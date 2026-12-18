@@ -176,3 +176,14 @@ with its margin over the runner up. Detail text stays out.
 
 Limits: root cause labels come from intake classification. A mislabeled
 cause trends exactly as confidently as a correct one.
+
+## Replay margins
+
+A replay verdict is eligible or not. The margin decides how much to
+trust it. Replay margins band proposals as near threshold, clear win,
+clear loss, or blocked by regressions and safety failures, smallest
+margin first. Near threshold eligible proposals are the watch first
+list for forward validation.
+
+Limits: margins compare mean gain only. Case level variance inside a
+replay can hide a fragile win behind a healthy mean.

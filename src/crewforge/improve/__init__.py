@@ -5,6 +5,7 @@ from .failure_trends import FailureTrendReport, failure_trend_report
 from .failures import FailureRecord, FailureStore, classify_failure, redact
 from .forward import ForwardReport, WindowStats, forward_validate
 from .gate import PromotionGate, PromotionRecord
+from .replay_margins import ReplayMargin, ReplayMarginReport, replay_margin_report
 from .queue_health import QueueEntry, QueueHealthReport, queue_health
 from .loop import ImprovementLoop, run_demo, run_improvement_evaluation
 from .persistence import load_loop, loop_from_dict, loop_to_dict, save_loop
@@ -26,6 +27,8 @@ __all__ = [
     "Proposal",
     "ProposalStore",
     "ReplayCase",
+    "ReplayMargin",
+    "ReplayMarginReport",
     "ReplayReport",
     "WindowStats",
     "classify_failure",
@@ -37,6 +40,7 @@ __all__ = [
     "forward_validate",
     "load_loop",
     "queue_health",
+    "replay_margin_report",
     "loop_from_dict",
     "loop_to_dict",
     "redact",
