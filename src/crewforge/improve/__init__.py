@@ -1,6 +1,7 @@
 """Improvement loop: failure intake, proposals, replay, promotion gate."""
 
 from .audit import AuditEntry, AuditExport, export_loop_audit, verify_loop_audit
+from .failure_trends import FailureTrendReport, failure_trend_report
 from .failures import FailureRecord, FailureStore, classify_failure, redact
 from .forward import ForwardReport, WindowStats, forward_validate
 from .gate import PromotionGate, PromotionRecord
@@ -14,6 +15,7 @@ __all__ = [
     "AuditEntry",
     "AuditExport",
     "FailureRecord",
+    "FailureTrendReport",
     "FailureStore",
     "ForwardReport",
     "ImprovementLoop",
@@ -28,6 +30,7 @@ __all__ = [
     "WindowStats",
     "classify_failure",
     "export_loop_audit",
+    "failure_trend_report",
     "verify_loop_audit",
     "draft_proposal",
     "evaluate_replay",
