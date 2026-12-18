@@ -154,3 +154,15 @@ index. Failure detail text stays out of the export.
 Limits: the chain proves the export was not edited after sealing. It
 does not prove the underlying decisions were correct. Anchor the head
 hash in append only storage for tamper evidence over time.
+
+## Proposal queue health
+
+A promotion gate decides one proposal at a time. Queue health watches
+the whole queue: counts by status and risk, open work weighted by
+risk, open proposals churned through many transitions, unknown
+statuses, and a triage order by risk, failure count, and transitions.
+Description text stays out of the report.
+
+Limits: history carries no timestamps, so churn counts transitions,
+not days waiting. A quiet old proposal and a fresh one look alike
+until timestamps land in the record.

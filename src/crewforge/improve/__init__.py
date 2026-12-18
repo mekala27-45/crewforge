@@ -4,6 +4,7 @@ from .audit import AuditEntry, AuditExport, export_loop_audit, verify_loop_audit
 from .failures import FailureRecord, FailureStore, classify_failure, redact
 from .forward import ForwardReport, WindowStats, forward_validate
 from .gate import PromotionGate, PromotionRecord
+from .queue_health import QueueEntry, QueueHealthReport, queue_health
 from .loop import ImprovementLoop, run_demo, run_improvement_evaluation
 from .persistence import load_loop, loop_from_dict, loop_to_dict, save_loop
 from .proposals import Proposal, ProposalStore, draft_proposal
@@ -17,6 +18,8 @@ __all__ = [
     "ForwardReport",
     "ImprovementLoop",
     "PromotionGate",
+    "QueueEntry",
+    "QueueHealthReport",
     "PromotionRecord",
     "Proposal",
     "ProposalStore",
@@ -30,6 +33,7 @@ __all__ = [
     "evaluate_replay",
     "forward_validate",
     "load_loop",
+    "queue_health",
     "loop_from_dict",
     "loop_to_dict",
     "redact",
