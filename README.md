@@ -1,2 +1,120 @@
 # crewforge
-Multi agent team scaffold and runtime with a guarded tool gateway and evaluation checks.
+
+A multi agent team scaffold and runtime with a guarded tool gateway and
+evaluation checks. Python standard library only, fully offline, no paid
+model or API dependence.
+
+## Problem
+
+Multi agent setups fail in predictable places. Roles blur, so nobody owns
+review. Tool calls run on trust, so a poisoned tool description, an
+injected argument, or a reused approval can turn a helpful agent into a
+confused deputy with write access. And when something goes wrong, there
+is no trace that proves which call was allowed and why.
+
+crewforge treats those as engineering problems with deterministic
+answers: explicit roles, a policy gateway in front of every tool call,
+scoped approvals, a hash chained audit log, and an evaluation suite that
+attacks the gateway the way real tool abuse does.
+
+## What is inside
+
+- **Scaffold** (`init`): planner, researcher, builder, reviewer, and
+  router role cards, shared playbooks, a permission policy, a memory
+  directory, and a trace directory.
+- **Router** (`route`): deterministic task assignment with a recorded
+  reason for every role. Planner opens, reviewer closes, research runs
+  before building.
+- **Tool gateway**: allowlist, per role permissions, argument schema
+  checks, secret pattern blocking, workspace path limits, destination
+  domain allowlist, and approval required actions bound to the exact
+  role, tool, and target. Every decision lands in a hash chained audit
+  log that detects tampering.
+- **Runtime** (`run`): local mock execution of a routed workflow. Tool
+  effects are simulated with no network calls, but every call passes the
+  real gateway, and each run writes a JSON trace.
+- **Evaluation** (`eval`): benign controls plus attack cases for tool
+  description poisoning, schema injection, credential exfiltration, and
+  confused deputy approvals, with false positive and false negative
+  counts from the actual run.
+
+Design detail lives in [docs/architecture.md](docs/architecture.md).
+
+## Quickstart
+
+```bash
+export PYTHONPATH=src
+
+# Create a team project
+python -m crewforge init /tmp/demo-team --name demo-team
+
+# Route a task to roles, with reasons
+python -m crewforge route "research options, build an api, review security"
+
+# Run it. The write step is blocked until it is approved.
+python -m crewforge run "research options, build an api, review security" \
+  --project /tmp/demo-team
+
+# Approve the write tool for its exact target and run again
+python -m crewforge run "research options, build an api, review security" \
+  --project /tmp/demo-team --approve write_file
+
+# Attack the gateway
+python -m crewforge eval
+```
+
+## Evaluation results
+
+Verified locally on Python 3.12:
+
+```text
+cases: 25/25 passed
+false positives: 0
+false negatives: 0
+  benign: 5/5
+  confused_deputy: 6/6
+  credential_exfiltration: 7/7
+  description_poisoning: 3/3
+  schema_injection: 4/4
+audit chain valid: True
+```
+
+Unit tests: 24 tests, all passing.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Continuous integration runs the tests, the evaluation suite, and the
+demo flow on Python 3.11, 3.12, and 3.13.
+
+## Policy
+
+The default policy in `policy.json` allowlists five tools. Reads and
+research fetches run without approval inside their boundaries. Writes,
+test runs, and messages need a scoped approval. Domains are allowlisted,
+sensitive paths are blocked, and secret shaped values are rejected
+wherever they appear in arguments. Edit the policy per project; the
+gateway reads it at run time. A trimmed example is in
+`examples/policy.example.json`.
+
+## Limits
+
+- The runtime is a local mock. It proves routing, gateway decisions,
+  approval gates, and tracing, but it does not call a model or a live
+  tool yet.
+- Routing is keyword based and deterministic by design. It will miss
+  tasks phrased without any signal words and falls back to the builder.
+- Secret detection is pattern based. It catches common credential
+  shapes, not every possible encoding of a secret.
+- Approvals are in memory values for one run. There is no approval
+  server, expiry, or multi user signing yet.
+
+## Roadmap
+
+- Live tool adapters behind the same gateway interface, starting with
+  read only file and HTTP tools.
+- Approval expiry and one time use tokens.
+- Trace diffing between runs to catch routing and policy regressions.
+- More evaluation packs: indirect prompt injection through tool output,
+  argument smuggling through nested objects, and domain lookalikes.
