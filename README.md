@@ -141,3 +141,16 @@ gateway reads it at run time. A trimmed example is in
   failures from gateway audit logs.
 - More evaluation packs: indirect prompt injection through tool output,
   argument smuggling through nested objects, and domain lookalikes.
+
+## Loop audit export
+
+The improvement loop record explains why a workflow changed. The audit
+export folds a persisted loop document into a hash chained decision
+log over proposals, replay verdicts, promotions, and rollbacks. Each
+entry seals its canonical form plus the previous entry hash, so
+editing, dropping, or reordering an entry breaks verification at that
+index. Failure detail text stays out of the export.
+
+Limits: the chain proves the export was not edited after sealing. It
+does not prove the underlying decisions were correct. Anchor the head
+hash in append only storage for tamper evidence over time.
