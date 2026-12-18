@@ -1,0 +1,32 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+      - name: Run evaluation suite
+        env:
+          PYTHONPATH: src
+        run: python -m crewforge eval
+      - name: Smoke test the demo flow
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m crewforge init /tmp/demo-team --name demo-team
+          python -m crewforge route "research options, build an api, review security"
+          python -m crewforge run "research options, build an api, review security" --project /tmp/demo-team --approve write_file
