@@ -79,7 +79,7 @@ false negatives: 0
 audit chain valid: True
 ```
 
-Unit tests: 24 tests, all passing.
+Unit tests: 42 tests, all passing.
 
 ```bash
 python -m unittest discover -s tests -v
@@ -87,6 +87,22 @@ python -m unittest discover -s tests -v
 
 Continuous integration runs the tests, the evaluation suite, and the
 demo flow on Python 3.11, 3.12, and 3.13.
+
+## Improvement loop
+
+Failures from workflow runs feed a measured improvement loop. Intake
+redacts secret shaped values and classifies root cause. A proposal is
+drafted for the dominant cause, saved cases are replayed against the
+baseline, and a promotion gate with a separate approver decides.
+Regressions, safety failures, flat scores, and token blowups block
+promotion even when the mean score rises. Rollback restores the recorded
+previous version with a reason. Design notes are in
+`docs/improvement-loop.md`.
+
+```bash
+python -m crewforge improve
+```
+
 
 ## Policy
 
@@ -116,5 +132,7 @@ gateway reads it at run time. A trimmed example is in
   read only file and HTTP tools.
 - Approval expiry and one time use tokens.
 - Trace diffing between runs to catch routing and policy regressions.
+- Persist improvement loop state next to run traces and import
+  failures from gateway audit logs.
 - More evaluation packs: indirect prompt injection through tool output,
   argument smuggling through nested objects, and domain lookalikes.
