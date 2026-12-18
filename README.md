@@ -79,7 +79,7 @@ false negatives: 0
 audit chain valid: True
 ```
 
-Unit tests: 42 tests, all passing.
+Unit tests: 58 tests, all passing.
 
 ```bash
 python -m unittest discover -s tests -v
@@ -96,8 +96,10 @@ drafted for the dominant cause, saved cases are replayed against the
 baseline, and a promotion gate with a separate approver decides.
 Regressions, safety failures, flat scores, and token blowups block
 promotion even when the mean score rises. Rollback restores the recorded
-previous version with a reason. Design notes are in
-`docs/improvement-loop.md`.
+previous version with a reason. After promotion, forward validation compares the live failure rate
+and token cost with the baseline window and recommends keep, watch, or
+rollback, with a Wilson interval so small samples do not trigger a
+rollback on noise. Design notes are in `docs/improvement-loop.md`.
 
 ```bash
 python -m crewforge improve
