@@ -1,6 +1,10 @@
+import sys
 import unittest
+from pathlib import Path
 
-from crewforge.improve.cost_per_gain import cost_per_gain_report
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from crewforge.improve.cost_per_gain import cost_per_gain_report  # noqa: E402
 
 VERDICTS = [
     {"proposal_id": "cheap", "eligible": True, "mean_gain": 0.1, "token_change": -200},
