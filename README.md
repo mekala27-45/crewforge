@@ -208,3 +208,12 @@ proposals apart.
 
 Limits: age is a staleness signal, not proof. A fresh proposal can
 still target a moved problem.
+
+## Role load
+
+Failures concentrate by root cause and by role. Role load folds
+failure and proposal counts by role and names roles carrying
+failures with no proposals, where the loop is not looking.
+
+Limits: roles are read as recorded. A renamed role splits its load
+across two names.
