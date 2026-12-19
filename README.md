@@ -187,3 +187,14 @@ list for forward validation.
 
 Limits: margins compare mean gain only. Case level variance inside a
 replay can hide a fragile win behind a healthy mean.
+
+## Cost per gain
+
+A proposal that wins replay by a hair while doubling token spend is
+a regression wearing a promotion badge. Cost per gain prices
+eligible proposals by token change per unit of mean gain, names
+saving winners, and flags spend heavy winners against the queue
+median.
+
+Limits: token change is the only cost priced. Latency and reviewer
+time stay outside the number.
