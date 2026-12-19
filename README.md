@@ -217,3 +217,13 @@ failures with no proposals, where the loop is not looking.
 
 Limits: roles are read as recorded. A renamed role splits its load
 across two names.
+
+## Promotion outcomes
+
+Replay eligibility decides what gets promoted. Forward validation
+decides whether promotion was right. Promotion outcomes report kept
+and rolled back counts, rollback reasons, and keep rate over decided
+promotions. Pending never reads as kept.
+
+Limits: outcomes are read as recorded. A quiet rollback with no
+recorded reason counts as unspecified.
