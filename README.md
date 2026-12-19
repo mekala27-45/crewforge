@@ -198,3 +198,13 @@ median.
 
 Limits: token change is the only cost priced. Latency and reviewer
 time stay outside the number.
+
+## Proposal age
+
+A proposal drafted against last month failure mix can win replay on
+stale cases. Proposal age reports waiting time for open proposals,
+the oldest first, stale share past a freshness window, and undated
+proposals apart.
+
+Limits: age is a staleness signal, not proof. A fresh proposal can
+still target a moved problem.
