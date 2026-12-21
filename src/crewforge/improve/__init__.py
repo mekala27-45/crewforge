@@ -6,6 +6,7 @@ from .proposal_age import ProposalAgeReport, proposal_age_report
 from .role_load import RoleLoad, RoleLoadReport, role_load_report
 from .promotion_outcomes import PromotionOutcomeReport, promotion_outcome_report
 from .case_coverage import CaseCoverageReport, case_coverage_report
+from .token_burn import TokenBurnReport, token_burn_report
 from .failure_trends import FailureTrendReport, failure_trend_report
 from .failures import FailureRecord, FailureStore, classify_failure, redact
 from .forward import ForwardReport, WindowStats, forward_validate
@@ -42,6 +43,7 @@ __all__ = [
     "ReplayReport",
     "RoleLoad",
     "RoleLoadReport",
+    "TokenBurnReport",
     "WindowStats",
     "classify_failure",
     "export_loop_audit",
@@ -58,6 +60,7 @@ __all__ = [
     "proposal_age_report",
     "replay_margin_report",
     "role_load_report",
+    "token_burn_report",
     "loop_from_dict",
     "loop_to_dict",
     "redact",

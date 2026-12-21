@@ -236,3 +236,12 @@ uncovered causes and stale case causes.
 
 Limits: a renamed cause reads as one uncovered cause and one stale
 case set.
+
+## Token burn
+
+The loop spends tokens to save tokens. Token burn folds run counts
+by role, names the busiest role and most expensive runs, and prices
+burn per kept promotion.
+
+Limits: tokens are recorded totals. Price conversion stays outside,
+because rates change and counts do not.
