@@ -227,3 +227,12 @@ promotions. Pending never reads as kept.
 
 Limits: outcomes are read as recorded. A quiet rollback with no
 recorded reason counts as unspecified.
+
+## Replay case coverage
+
+Replay verdicts are only as broad as the case set. Case coverage
+compares failure root causes against replay case causes and names
+uncovered causes and stale case causes.
+
+Limits: a renamed cause reads as one uncovered cause and one stale
+case set.
