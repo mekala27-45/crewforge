@@ -5,6 +5,7 @@ from .cost_per_gain import CostPerGainReport, PricedProposal, cost_per_gain_repo
 from .proposal_age import ProposalAgeReport, proposal_age_report
 from .role_load import RoleLoad, RoleLoadReport, role_load_report
 from .promotion_outcomes import PromotionOutcomeReport, promotion_outcome_report
+from .case_coverage import CaseCoverageReport, case_coverage_report
 from .failure_trends import FailureTrendReport, failure_trend_report
 from .failures import FailureRecord, FailureStore, classify_failure, redact
 from .forward import ForwardReport, WindowStats, forward_validate
@@ -20,6 +21,7 @@ __all__ = [
     "AuditEntry",
     "AuditExport",
     "FailureRecord",
+    "CaseCoverageReport",
     "CostPerGainReport",
     "PricedProposal",
     "PromotionOutcomeReport",
@@ -50,6 +52,7 @@ __all__ = [
     "forward_validate",
     "load_loop",
     "queue_health",
+    "case_coverage_report",
     "cost_per_gain_report",
     "promotion_outcome_report",
     "proposal_age_report",
