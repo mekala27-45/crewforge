@@ -17,6 +17,7 @@ from .loop import ImprovementLoop, run_demo, run_improvement_evaluation
 from .persistence import load_loop, loop_from_dict, loop_to_dict, save_loop
 from .proposals import Proposal, ProposalStore, draft_proposal
 from .replay import ReplayCase, ReplayReport, evaluate_replay
+from .window_compare import WindowCompareReport, window_compare_report
 
 __all__ = [
     "AuditEntry",
@@ -67,4 +68,6 @@ __all__ = [
     "run_demo",
     "save_loop",
     "run_improvement_evaluation",
+    "WindowCompareReport",
+    "window_compare_report",
 ]
