@@ -245,3 +245,11 @@ burn per kept promotion.
 
 Limits: tokens are recorded totals. Price conversion stays outside,
 because rates change and counts do not.
+
+## Window comparison
+
+Failure trends rank causes inside one window. Window comparison
+asks whether the loop is winning: failure movement between windows
+with grown, shrunk, new, and resolved causes.
+
+Limits: equal length windows are the caller responsibility.
